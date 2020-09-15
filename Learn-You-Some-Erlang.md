@@ -16,7 +16,8 @@
 - Function form: `Name(Args) -> Body.` where `Name` has to be an atom and `Body` can be one or more Erlang expressions separated by commas.
   - No 'return' keyword. Instead, the resulting value of last logical expression of a function will automatically be returned.
 - `-import` syntax: `-import(Module, [Function1/Arity, ..., FunctionN/Arity])`
-  - But leaving the module name in front of function call is considered good practice.
+  - allows us to call function without specifying the module name
+  - **But** leaving the module name in front of function call is considered good practice.
 - Macro syntax:
   - `-define(MACRO, some_value)` and is used as `?MACRO`
   - a function macro example: `-define(sub(X,Y), X-Y)` and used like `?sub(23,47)`
