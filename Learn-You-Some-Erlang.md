@@ -23,3 +23,12 @@
 - Avoid circular dependency: `A` should not call a module `B` that also calls module `A`.
 # Syntax in functions
 - _function clauses_ are separated by semicolons(;) and together form a _function declaration_
+### Pattern Matching
+- `=` operator can be used in the function head, allowing us to match both the content inside tuples:
+  ```
+  valid_time({Date = {Y,M,D}, Time = {H,Min,S}}) ->
+    io:format("The Date tuple (~p) says today is: ~p/~p/~p,~n",[Date,Y,M,D]),
+    io:format("The time tuple (~p) indicates: ~p:~p:~p.~n", [Time,H,Min,S]);
+  valid_time(_) ->
+    io:format("Stop feeding me wrong data!~n").
+  ```
