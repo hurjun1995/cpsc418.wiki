@@ -33,3 +33,15 @@
   valid_time(_) ->
     io:format("Stop feeding me wrong data!~n").
   ```
+### Guards, Guards!
+- In function clause 's head; eg) right_age(X) when X > 16 -> true;
+- `,` acts like `and` and `;` acts like `orelse` except `,` and `;` don't throw exceptions.
+- if clause must return _some_ value (all erlang statements need to):
+  - eg)
+  ```
+  hello(N) ->
+    if N =:= 2 -> might_succeed;
+      true -> nevermind %%this is Erlang's if's 'else'
+    end.
+  ```
+    - note if `if` statement isn't satisfied, `;` allows the next if condition to execute, which is just `true`
