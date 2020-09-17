@@ -99,8 +99,7 @@ tail_fac(N,Acc) when N > 0 -> tail_fac(N-1,N*Acc).
 ```
   - this only takes two terms in memory (= constant space usage)
 ### More recursive functions
-- proper tail loop looks similar to a while loop
-- e.g.)
+- proper tail loop looks similar to a while loop e.g.)
 ```erlang
 tail_duplicate(N,Term) ->
     tail_duplicate(N,Term,[]).
@@ -119,8 +118,7 @@ function(N, Term) ->
     end,
     List. 
 ```
-- **USE** `list:reverse/1` to reverse the final result of list when using tail recursive calls! It's made to be used by tail recursive calls. Doing tail recursive and reversing the resulting list is comparatively lighter than the normal recursive which creates a heavy call stack.
--e.g.)
+- **USE** `list:reverse/1` to reverse the final result of list when using tail recursive calls! It's made to be used by tail recursive calls. Doing tail recursive and reversing the resulting list is comparatively lighter than the normal recursive which creates a heavy call stack. e.g.)
 ```erlang
 zip_tail(L1, L2) -> list:reverse(zip_tail(L1, L2, [])).
 
