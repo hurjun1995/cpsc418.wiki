@@ -5,7 +5,7 @@
   - Generator expression: `Pattern <- List`
   - Generator expression coupled with pattern matching also act as a filter:
     - ex)
-      ```text
+      ```erlang
       1> Weather = [{toronto, rain}, {vancouver, rain}, {london, fog}].
       2> RainPlaces = [X || {X, rain} <- Weather].
       [toronto, vancouver]
@@ -26,7 +26,7 @@
 - _function clauses_ are separated by semicolons(;) and together form a _function declaration_
 ### Pattern Matching
 - `=` operator can be used in the function head, allowing us to match both the content inside tuples:
-  ```
+  ```erlang
   valid_time({Date = {Y,M,D}, Time = {H,Min,S}}) ->
     io:format("The Date tuple (~p) says today is: ~p/~p/~p,~n",[Date,Y,M,D]),
     io:format("The time tuple (~p) indicates: ~p:~p:~p.~n", [Time,H,Min,S]);
@@ -39,7 +39,7 @@
 ### What the If!?
 - if clause must return _some_ value (all erlang statements need to):
   - eg)
-  ```
+  ```erlang
   hello(N) ->
     if N =:= 2 -> might_succeed;
       true -> nevermind %%this is Erlang's if's 'else'
@@ -62,3 +62,12 @@ beach(Temperature) ->
       'avoid beach'
   end.
 ```
+- above can also be written using guards and pattern matching in function head:
+```erlang
+beachf({celsius, N}) when N >= 20, N =< 45 ->
+  'favorable';
+...
+beachf(_) ->
+  'avoid beach'.
+```
+- Both are same under the hood (=same performance)
