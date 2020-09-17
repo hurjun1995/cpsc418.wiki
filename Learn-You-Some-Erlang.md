@@ -75,3 +75,10 @@ beachf(_) ->
 ### Dynamite-strong Typing
 - Erlang is dynamically typed language
 - While most languages and type systems aim to make a program error-free, Erlang uses a strategy where it is assumed that errors will happen anyway and makes sure to cover these cases: Erlang's dynamic type system is not a barrier to reliability and safety of programs.
+### Type conversions
+- Conversion function syntax: `<type>_to_<type>`; e.g.) `list_to_integer("54") = 54`, `float_to_list(54.32) = "54.32`, `list_to_bitstring("hi there") = <<"hi there">>`, `atom_to_list(true) = "true"`
+### To Guard a Data Type
+- e.g.) is_atom/1, is_bitstring/1, is_integer/1, is_pid/1, etc.
+- **Erlang is about programming for the right cases: you only program for what you know will happen and what you expect. Everything else should cause errors as soon as possible.**
+### For Type Junkies
+- **skipped!**
