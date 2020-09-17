@@ -36,6 +36,7 @@
 ### Guards, Guards!
 - In function clause 's head; eg) right_age(X) when X > 16 -> true;
 - `,` acts like `and` and `;` acts like `orelse` except `,` and `;` don't throw exceptions.
+### What the If!?
 - if clause must return _some_ value (all erlang statements need to):
   - eg)
   ```
@@ -45,3 +46,19 @@
     end.
   ```
     - note if `if` statement isn't satisfied, `;` allows the next if condition to execute, which is just `true`
+### In Case ... of
+- Both pattern matching and guard can be used in `case ... of`
+- eg)
+```
+beach(Temperature) ->
+ case Temperature of
+  {celsius, N} when N >= 20, N =< 45 ->
+   'favorable';
+  {kelvin, N} when N >= 293, N =< 318 ->
+   'scientifically favorable';
+  {fahrenheit, N} when N >= 68, N =< 113 ->
+   'favorable in the US';
+  _ ->
+   'avoid beach'
+ end.
+```
