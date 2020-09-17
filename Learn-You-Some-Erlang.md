@@ -71,3 +71,7 @@ beachf(_) ->
   'avoid beach'.
 ```
 - Both are same under the hood (=same performance)
+# Types (or lack thereof)
+### Dynamite-strong Typing
+- Erlang is dynamically typed language
+- While most languages and type systems aim to make a program error-free, Erlang uses a strategy where it is assumed that errors will happen anyway and makes sure to cover these cases: Erlang's dynamic type system is not a barrier to reliability and safety of programs.
