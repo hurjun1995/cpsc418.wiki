@@ -119,3 +119,13 @@ function(N, Term) ->
     end,
     List. 
 ```
+- **USE** `list:reverse/1` to reverse the final result of list when using tail recursive calls! It's made to be used by tail recursive calls. Doing tail recursive and reversing the resulting list is comparatively lighter than the normal recursive which creates a heavy call stack.
+-e.g.)
+```erlang
+zip_tail(L1, L2) -> list:reverse(zip_tail(L1, L2, [])).
+
+zip_tail([],_,Acc) -> Acc.
+zip_tail(_,[],Acc) -> Acc.
+zip_tail([H1|T1],[H2|T2],Acc) ->
+    zip_tail(T1,T2,[{H1, H2}|Acc]).
+```
