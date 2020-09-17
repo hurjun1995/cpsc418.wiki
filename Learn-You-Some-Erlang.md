@@ -99,7 +99,7 @@ tail_fac(N,Acc) when N > 0 -> tail_fac(N-1,N*Acc).
 ```
   - this only takes two terms in memory (= constant space usage)
 ### More recursive functions
-- proper tail loop looks similar to a while loop e.g.)
+- proper tail loop looks similar to a while loop. e.g.)
 ```erlang
 tail_duplicate(N,Term) ->
     tail_duplicate(N,Term,[]).
