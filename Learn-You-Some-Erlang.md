@@ -81,4 +81,21 @@ beachf(_) ->
 - e.g.) is_atom/1, is_bitstring/1, is_integer/1, is_pid/1, etc.
 - **Erlang is about programming for the right cases: you only program for what you know will happen and what you expect. Everything else should cause errors as soon as possible.**
 ### For Type Junkies
-- **skipped!**
+- **skipped!**'
+# Recursion
+### Hello recursion!
+- In functional programming, loop is done by recursion.
+- Recursion must have a stopping condition (= base case).
+### Length
+- List of length one is defined as `[X|[]]` and list of length two is defined as `[X|[Y|[]]]`
+### Length of a Tail Recursion (Important!!!)
+- Solves the long chain of recursive stack by eliminating the stacking of operation (by reducing them as they happen)
+- e.g.)
+```erlang
+tail_fac(N) -> tail_fac(N,1).
+
+tail_fac(0,Acc) -> Acc;
+tail_fac(N,Acc) when N > 0 -> tail_fac(N-1,N*Acc).
+```
+  - this only takes two terms in memory (= constant space usage)
+### More recursive functions
