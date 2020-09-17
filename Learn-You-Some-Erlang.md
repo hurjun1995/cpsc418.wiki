@@ -49,16 +49,16 @@
 ### In Case ... of
 - Both pattern matching and guard can be used in `case ... of`
 - eg)
-```
+```erlang
 beach(Temperature) ->
- case Temperature of
-  {celsius, N} when N >= 20, N =< 45 ->
-   'favorable';
-  {kelvin, N} when N >= 293, N =< 318 ->
-   'scientifically favorable';
-  {fahrenheit, N} when N >= 68, N =< 113 ->
-   'favorable in the US';
-  _ ->
-   'avoid beach'
- end.
+  case Temperature of
+    {celsius, N} when N >= 20, N =< 45 ->
+      'favorable';
+    {kelvin, N} when N >= 293, N =< 318 ->
+      'scientifically favorable';
+    {fahrenheit, N} when N >= 68, N =< 113 ->
+      'favorable in the US';
+    _ ->
+      'avoid beach'
+  end.
 ```
