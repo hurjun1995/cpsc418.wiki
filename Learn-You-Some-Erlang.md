@@ -127,3 +127,35 @@ zip_tail(_,[],Acc) -> Acc.
 zip_tail([H1|T1],[H2|T2],Acc) ->
     zip_tail(T1,T2,[{H1, H2}|Acc]).
 ```
+### SKIPPED FROM BESTEST QUICKSORT TO THE END!
+# Higher Order Functions
+### Let's get functional
+- Higher Order Function: a function that can accept other functions transported around
+- useful example: map
+```erlang
+map(_, []) -> [];
+map(F, [H|T]) -> [F(H)|map(F,T)].
+ 
+incr(X) -> X + 1.
+decr(X) -> X - 1.
+
+usage:
+L = [1,2,3,4,5].
+hhfuns:map(fun hhfuns:incr/1, L).
+hhfuns:map(fun hhfuns:decr/1, L).
+```
+### Anonymous functions
+- syntax:
+```erlang
+fun(Args1) ->
+    Expression1, Exp2, ..., ExpN;
+   (Args2) ->
+    Expression1, Exp2, ..., ExpN;
+   (Args3) ->
+    Expression1, Exp2, ..., ExpN
+end
+```
+- e.g.)
+```erlang
+hhfuns:map(fun(X) -> X + 1 end, L).
+```
