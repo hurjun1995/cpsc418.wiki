@@ -159,3 +159,11 @@ end
 ```erlang
 hhfuns:map(fun(X) -> X + 1 end, L).
 ```
+- closure e.g.)
+```erlang
+base(A) ->
+    B = A + 1,
+    F = fun() -> A * B end,
+    F().
+```
+both A and B in F still refers to B and A in base().
