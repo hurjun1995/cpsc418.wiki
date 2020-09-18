@@ -167,3 +167,4 @@ base(A) ->
     F().
 ```
 both A and B in F still refers to B and A in base().
+  - closure follows where the function is declared, NOT where the function is used.
