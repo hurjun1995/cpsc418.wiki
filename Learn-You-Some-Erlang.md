@@ -183,3 +183,31 @@ base() ->
     A = 1,
     (fun(A) -> A = 2 end)(2).
 ```
+- Anonymous function may have name. The name is only visible within the function's scope, and this allows us to write anonymous recursive function! e.g.)
+```erlang
+18> f(PrepareAlarm), f(AlarmReady).
+ok
+19> PrepareAlarm = fun(Room) ->
+19>     io:format("Alarm set in ~s.~n",[Room]),
+19>     fun Loop() ->
+19>         io:format("Alarm tripped in ~s! Call Batman!~n",[Room]),
+19>         timer:sleep(500),
+19>         Loop()
+19>     end
+19> end.
+#Fun<erl_eval.6.71889879>
+20> AlarmReady = PrepareAlarm("bathroom").
+Alarm set in bathroom.
+#Fun<erl_eval.44.71889879>
+21> AlarmReady().
+Alarm tripped in bathroom! Call Batman!
+Alarm tripped in bathroom! Call Batman!
+Alarm tripped in bathroom! Call Batman!
+...
+```
+### Maps, filters, folds, and more
+- Fold works with List accumulator as well! e.g.)
+```erlang
+reverse(L) ->
+    fold(fun(X,Acc) -> [X|Acc] end, [], L).
+```
