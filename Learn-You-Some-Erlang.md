@@ -167,4 +167,19 @@ base(A) ->
     F().
 ```
 both A and B in F still refers to B and A in base().
-  - closure follows where the function is declared, NOT where the function is used.
+- closure follows where the function is declared, NOT where the function is used.
+- useful e.g.)
+```erlang
+17> Base = 2.
+2
+18> PowerOfTwo = fun(X) -> math:pow(Base,X) end.
+#Fun<erl_eval.6.13229925>
+17> hhfuns:map(PowerOfTwo, [1,2,3,4]).
+[2.0,4.0,8.0,16.0]
+```
+- Shadowing: act of defining a new variable that has the same name as one that was in the parent scope. e.g.)
+```erlang
+base() ->
+    A = 1,
+    (fun(A) -> A = 2 end)(2).
+```
