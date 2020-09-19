@@ -211,3 +211,8 @@ Alarm tripped in bathroom! Call Batman!
 reverse(L) ->
     fold(fun(X,Acc) -> [X|Acc] end, [], L).
 ```
+# The Hitchhiker's Guide to Concurrency
+### Don't Panic
+- Concurrency vs Parallelism:
+  - Concurrency refers to the idea of having many actors running independently, but not necessarily all at the same time.
+  - Parallelism is having actors running exactly at the same time.
