@@ -216,3 +216,63 @@ reverse(L) ->
 - Concurrency vs Parallelism:
   - Concurrency refers to the idea of having many actors running independently, but not necessarily all at the same time.
   - Parallelism is having actors running exactly at the same time.
+### Concepts of Concurrency
+- Initially made for telephone switch development
+- 2 requirements requested for Erlang:
+  - Scalabitliy
+    - very lightweight processes (fast restart and shutdown) needed for each event (call, hanging up)
+    - with the lightweight process, programs could spawn as many processes as they need instead of having process pools (a fixed amount of processes you split the work between)
+    - Forbid processes from sharing memory. Instead, used message passing (slower but safer!)
+  - Fault-tolerance
+    - since bugs are _always_ there, it's better to "find  good ways to handle errors and problems rather than trying to prevent them all"
+    - When error arises, the process should either 1)shutdown or 2)crash (terminating with an unexpected error) to avoid propagating errors and bad data to the rest of the system.
+    - shutdown is safer than crash.
+    - With lightweight process, no shared memory, and no locks, shutdown is easier (Just kill processes as fast as possible!)
+    - To resolve hardware failure, just have multiple computers running the program at once (distributed system)!
+    - asynchronous message passing allow multiple machines to talk, but messages are never guaranteed to be delivered! (use acknowledging message if you need confirmation)
+### Note Entirely Unlike Linear Scaling
+- Amdahl's Law: Whenever you add parallelism to a program, its speed-up is proportion to the portion of parallel code in the whole code base.
+## So long and thanks for all the fish!
+- No guarantee on order or execution in parallelism! e.g.)
+```erlang
+4> G = fun(X) -> timer:sleep(10), io:format("~p~n", [X]) end.
+#Fun<erl_eval.6.13229925>
+5> [spawn(fun() -> G(X) end) || X <- lists:seq(1,10)].
+[<0.273.0>,<0.274.0>,<0.275.0>,<0.276.0>,<0.277.0>,
+ <0.278.0>,<0.279.0>,<0.280.0>,<0.281.0>,<0.282.0>]
+2   
+1   
+4   
+3   
+5   
+8   
+7   
+6   
+10  
+9   
+```
+- This is due to the way Erlang VM uses many tricks to decide when to run a process or another one so that each gets a good share of time.
+- `self() ! hello`: ! is called bang symbol.
+- Since ! returns the sent message, the return value can be used to send the message twice like: `self() ! self() ! hello!`
+- receive syntax:
+```erlang
+receive
+    Pattern1 when Guard1 -> Expr1;
+    Pattern2 when Guard2 -> Expr2;
+    Pattern3 -> Expr3
+end
+```
+- To have a spawned process run the function indefinitely, we can use recursive call:
+```erlang
+dolphin3() ->
+    receive
+        {From, do_a_flip} ->
+            From ! "How about no?",
+            dolphin3();
+        {From, fish} ->
+            From ! "So long and thanks for all the fish!";
+        _ ->
+            io:format("Heh, we're smarter than you humans.~n"),
+            dolphin3()
+    end.
+```
