@@ -276,3 +276,34 @@ dolphin3() ->
             dolphin3()
     end.
 ```
+# More On Multiprocessing
+### State Your State
+- Example that has "state"-like property which is done by recursive calls:
+```erlang
+dolphin3() ->
+    receive
+        {From, do_a_flip} ->
+            From ! "How about no?",
+            dolphin3();
+        {From, fish} ->
+            From ! "So long and thanks for all the fish!";
+        _ ->
+            io:format("Heh, we're smarter than you humans.~n"),
+            dolphin3()
+    end.
+```
+### We love messages, but we keep them secret
+- Abstract out the message sending & receiving logics into a function:
+```erlang
+store(Pid, Food) ->
+    Pid ! {self(), {store, Food}},
+    receive
+        {Pid, Msg} -> Msg
+    end.
+
+take(Pid, Food) ->
+    Pid ! {self(), {take, Food}},
+    receive
+        {Pid, Msg} -> Msg
+    end.
+```
