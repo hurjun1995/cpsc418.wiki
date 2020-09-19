@@ -307,3 +307,11 @@ take(Pid, Food) ->
         {Pid, Msg} -> Msg
     end.
 ```
+- This allows _message protocol_, how messages work, is hidden as a secret!
+- We can also hide the part that spawning a process:
+```erlang
+% !MODULE is a macro returning the current module's name
+start(FoodList) ->
+    spawn(?MODULE, fridge2, [FoodList]).
+```
+- This will let us add more "starting fridge" logic in start function!
