@@ -315,3 +315,25 @@ start(FoodList) ->
     spawn(?MODULE, fridge2, [FoodList]).
 ```
 - This will let us add more "starting fridge" logic in start function!
+
+### Selective Receives
+- When there is no way to match a given message, it is put in a _save queue_ and the next message is tried. If the second message matches, the first message is put back on top of the mailbox to be retried later.
+- PROBLEM: While they're useful, if your process has a lot of messages you never care about, reading useful messages will actually take longer and longer (and the processes will grow in size too).
+  - This is a frequent cause of performance problems!
+- defensive approach:
+```erlang
+receive
+    Pattern1 -> Expression1;
+    Pattern2 -> Expression2;
+    Pattern3 -> Expression3;
+    ...
+    PatternN -> ExpressionN;
+    Unexpected ->
+        io:format("unexpected message ~p~n", [Unexpected])
+end.
+```
+  - this makes sure any message will match at least one clause. The Unexpected variable will match anything (like _), take the unexpected message out of the mailbox and show a warning.
+- can also use min-heap or gb_trees module and dump every message into it with priority number as a key. Then you can search for the smallest or largeste element easily!
+  - This approach is usually faster, but not always (imagine each incoming message has the highest priority). So **profille and measure before optimizing!**
+
+
