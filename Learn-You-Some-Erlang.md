@@ -216,6 +216,11 @@ reverse(L) ->
 - variables with underscore (e.g. `_MyVar`) are normal variables, except the compile won't complain if they're not used.
 ### Raising Exceptions
 - In trying to monitor the execution of code and protect against logical errors, it's often a good idea to provoke run-time crashes so problems will be **spotted early!**
+- 3 kinds of exceptions: errors, throws, and exits
+#### Errors
+- `erlang:error(Reason)` will end the execution in the current process and include a stack trace of the last functions called with their arguments when you catch it
+- Errors are the means for a function to stop its execution when you can't expect the calling code to handle what just happened.
+  - e.g. of when not to use errors) it might not always be able to find a specific key in a tree when doing lookup. Better to return a tuple like `{ok, Value}` instead of an atom like `undefined` rather than raising errors.
 
 
 
