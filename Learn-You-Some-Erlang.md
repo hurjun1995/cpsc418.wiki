@@ -211,6 +211,15 @@ Alarm tripped in bathroom! Call Batman!
 reverse(L) ->
     fold(fun(X,Acc) -> [X|Acc] end, [], L).
 ```
+# Errors and Exceptions
+- 4 kinds: compile-time, logical, run-time, and generated errors
+- variables with underscore (e.g. `_MyVar`) are normal variables, except the compile won't complain if they're not used.
+### Raising Exceptions
+- In trying to monitor the execution of code and protect against logical errors, it's often a good idea to provoke run-time crashes so problems will be **spotted early!**
+
+
+
+
 # The Hitchhiker's Guide to Concurrency
 ### Don't Panic
 - Concurrency vs Parallelism:
@@ -232,7 +241,7 @@ reverse(L) ->
     - asynchronous message passing allow multiple machines to talk, but messages are never guaranteed to be delivered! (use acknowledging message if you need confirmation)
 ### Note Entirely Unlike Linear Scaling
 - Amdahl's Law: Whenever you add parallelism to a program, its speed-up is proportion to the portion of parallel code in the whole code base.
-## So long and thanks for all the fish!
+### So long and thanks for all the fish!
 - No guarantee on order or execution in parallelism! e.g.)
 ```erlang
 4> G = fun(X) -> timer:sleep(10), io:format("~p~n", [X]) end.
