@@ -221,10 +221,83 @@ reverse(L) ->
 - `erlang:error(Reason)` will end the execution in the current process and include a stack trace of the last functions called with their arguments when you catch it
 - Errors are the means for a function to stop its execution when you can't expect the calling code to handle what just happened.
   - e.g. of when not to use errors) it might not always be able to find a specific key in a tree when doing lookup. Better to return a tuple like `{ok, Value}` instead of an atom like `undefined` rather than raising errors.
+#### Exits
+- Internal exits (exit/1) vs. External Exits(exit/2); will focus on internal exits for now.
+- Both internal exits & errors have extrememly similar manner (=similar use cases), but the real difference is the intent.
+- decide whether what you've got is 'simply' an error or a condition worthy of killing the current process.
+- Errors will return a stack trace whereas exits will not.
+#### Throws
+- A throw is a class of exceptions used for cases that the programmer can be expected to handle.
+- Unlike exits and errors, throw doesn't carry any 'crash that process!' intent, but rather control flow.
+- can be used for non-local returns when in deep recursion: e.g.) a lookup function that can return a user-supplied default value if it can't find the element needed.
+  - When the element can't be found, the value `default` is thrown as an exception, and the top-level function handles that and substitutes it with the user-supplied default value.
+  - This keeps the programmer of the module from needing to pass the default value as a parameter of every function of the lookup algorithm, again focusing only on the successful cases.
+- **Try to limit the use of your throws for non-local returns to a single module in order to make it easier to debug your code.**
+### Dealing with Exceptions
+- `catch` can catch `error`, `throw`, or `exit`. If no type is provided, `throw` is assumed.
+- try...catch syntax:
+```erlang
+try 
+    Expr 
+of
+    Pattern -> Expr1
+catch
+    Type:Exception -> Expr2
+after % this always gets executed
+    Expr3
+end
+```
+- you can't get any return value out of the `after` construct.
+  - is used to run code with side effects. e.g.) close a file you were reading whether exceptions are raised or not.
+- can omit `of` clause if return value isn't needed
+- protected part of an exception (i.e. try Expr) can't be tail recursive.
+### Wait, there's more!
+- `catch` keyword
+- e.g.)
+```erlang
+catcher(X,Y) ->
+    case catch X/Y of
+        {'EXIT', {badarith,_}} -> "uh oh";
+        N -> N
+    end.
 
+8> exceptions:catcher(6,3).
+2.0
+9> exceptions:catcher(6,0).
+"uh oh"
+```
+### Try a try in a tree
+- use of `throw` to skip unnecessary comparisons (thus improve performance) when looking up the value in a tree:
+- without `throw`:
+```erlang
+%% looks for a given value 'Val' in the tree.
+has_value(_, {node, 'nil'}) ->
+    false;
+has_value(Val, {node, {_, Val, _, _}}) ->
+    true;
+has_value(Val, {node, {_, _, Left, Right}}) ->
+    case has_value(Val, Left) of
+        true -> true;
+        false -> has_value(Val, Right)
+    end.
+```
+- with `throw`:
+```erlang
+has_value(Val, Tree) -> 
+    try has_value1(Val, Tree) of
+        false -> false
+    catch
+        true -> true
+    end.
 
-
-
+has_value1(_, {node, 'nil'}) ->
+    false;
+has_value1(Val, {node, {_, Val, _, _}}) ->
+    throw(true);
+has_value1(Val, {node, {_, _, Left, Right}}) ->
+    has_value1(Val, Left),
+    has_value1(Val, Right).
+```
 # The Hitchhiker's Guide to Concurrency
 ### Don't Panic
 - Concurrency vs Parallelism:
