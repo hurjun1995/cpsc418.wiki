@@ -298,6 +298,65 @@ has_value1(Val, {node, {_, _, Left, Right}}) ->
     has_value1(Val, Left),
     has_value1(Val, Right).
 ```
+# A Short Visit to Common Data Structures
+### Records
+- syntactic sugar of nested tuples.
+- e.g.)
+```erlang
+-module(records).
+-compile(export_all).
+
+-record(robot, {name,
+                type=industrial,
+                hobbies,
+                details=[]}).
+
+first_robot() ->
+    #robot{name="Mechatron",
+           type=handmade, 
+           details=["Moved by a small man inside"]}.
+% --------------------------------
+
+1> c(records).
+{ok,records}
+2> records:first_robot().
+{robot,"Mechatron",handmade,undefined,
+       ["Moved by a small man inside"]}
+3> rr(records). % lets you load record definitions from `Module`
+[robot]
+4> Mechatron = records:first_robot().         
+#robot{name = "Mechatron",type = handmade,
+       hobbies = undefined,
+       details = ["Moved by a small man inside"]}
+5> Mechatron#robot.type.
+handmade
+```
+- if no default value and no user-provided value, set to `undefined`
+- Records can be used in function heads to pattern match and also in guards. e.g.)
+```erlang
+-record(user, {id, name, group, age}).
+
+%% use pattern matching to filter
+admin_panel(#user{name=Name, group=admin}) ->
+    Name ++ " is allowed!";
+admin_panel(#user{name=Name}) ->
+    Name ++ " is not allowed".
+
+%% can extend user without problem
+adult_section(U = #user{}) when U#user.age >= 18 ->
+    %% Show stuff that can't be written in such a text
+    allowed;
+adult_section(_) ->
+    %% redirect to sesame street site
+    forbidden.
+```
+- we can only match on the age or the group it that's what's needed and forget about all the rest of the structure.
+  - If we were to use a normal tuple, the function definition might need to look like `function({record, _, _, ICareAboutThis, _, _}) -> ...`. Then, whenever someone deciedes to add an element to the tuple, someone else would need to go around and update all functions where that tuple is used.
+  - good for maintainability!
+- Record definition can be defined in header(.hrl) file and be included in Modules.
+  - but it's better to define records locally and write functions to access its feild and keep its details as private as possible! (prevent name clashes, avoid problems when upgrading code, etc.)
+
+
 # The Hitchhiker's Guide to Concurrency
 ### Don't Panic
 - Concurrency vs Parallelism:
